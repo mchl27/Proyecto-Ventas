@@ -1,0 +1,46 @@
+<div class="page">
+
+  <div class="header">
+    <h2>📦 Productos</h2>
+    <a routerLink="/" class="back">← Inicio</a>
+  </div>
+
+  <div class="card">
+    <form [formGroup]="form" (ngSubmit)="guardar()" class="form-grid">
+      <input placeholder="Nombre" formControlName="nombre">
+      <input type="number" placeholder="Precio" formControlName="precio">
+      <input type="number" placeholder="Stock" formControlName="stock">
+      <button type="submit">
+        {{ editando ? 'Actualizar' : 'Guardar' }}
+      </button>
+      <button *ngIf="editando" type="button" class="cancel" (click)="resetForm()">
+        Cancelar
+      </button>
+    </form>
+  </div>
+
+  <div class="card">
+    <table>
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Precio</th>
+          <th>Stock</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of productos">
+          <td>{{ p.nombre }}</td>
+          <td>${{ p.precio }}</td>
+          <td>{{ p.stock }}</td>
+          <td class="actions">
+            <button (click)="editar(p)">Editar</button>
+            <button class="delete" (click)="eliminar(p.id)">Eliminar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
